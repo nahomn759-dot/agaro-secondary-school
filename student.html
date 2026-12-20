@@ -1,0 +1,1387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073B35">
+<meta name="robots" content="noindex, nofollow">
+
+<title>Student Portal | Agaro Secondary School</title>
+
+<link rel="icon" href="images/agaro%20secondary%20school%20logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #073B35;
+    --primary-dark: #032923;
+    --primary-light: #12584D;
+    --secondary: #541B2A;
+    --gold: #D5B46A;
+    --cream: #F4F0E7;
+    --white: #FFFFFF;
+    --muted: #A9B8B3;
+    --blue: #00C8FF;
+    --glass: rgba(255,255,255,.055);
+    --border: rgba(255,255,255,.12);
+    --shadow: 0 25px 70px rgba(0,0,0,.35);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(18,88,77,.45), transparent 35%),
+        radial-gradient(circle at 90% 85%, rgba(84,27,42,.3), transparent 35%),
+        var(--primary-dark);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.background-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .12;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow-one {
+    background: var(--gold);
+    top: -150px;
+    right: -100px;
+}
+
+.glow-two {
+    background: #00C8FF;
+    bottom: -150px;
+    left: -100px;
+}
+
+.navbar {
+    width: 100%;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(3,41,35,.72);
+    backdrop-filter: blur(18px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.brand-text h2 {
+    font-size: 13px;
+    letter-spacing: 1.2px;
+    font-weight: 900;
+}
+
+.brand-text p {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 5px;
+    font-weight: 700;
+}
+
+.nav-home {
+    text-decoration: none;
+    color: var(--cream);
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    padding: 11px 16px;
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.nav-home:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.main-container {
+    width: min(1150px, 92%);
+    margin: 55px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.hero {
+    padding: 20px 0;
+}
+
+.tag {
+    display: inline-block;
+    padding: 10px 15px;
+    border: 1px solid rgba(213,180,106,.3);
+    border-radius: 30px;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: rgba(213,180,106,.06);
+}
+
+.disc-area {
+    width: 230px;
+    height: 230px;
+    margin: 38px auto;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.orbit {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(213,180,106,.4);
+    border-radius: 50%;
+    animation: rotate 15s linear infinite;
+}
+
+.orbit::before {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    top: 20px;
+    left: 25px;
+    box-shadow: 0 0 20px var(--gold);
+}
+
+.orbit-two {
+    width: 82%;
+    height: 82%;
+    border-color: rgba(0,200,255,.35);
+    animation-direction: reverse;
+    animation-duration: 20s;
+}
+
+.disc {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #12584D, #032923);
+    border: 5px solid rgba(213,180,106,.55);
+    box-shadow: 0 0 50px rgba(213,180,106,.15);
+    display: grid;
+    place-items: center;
+}
+
+.disc-center {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: white;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.disc-center img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.fallback {
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: 900;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.35;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero-description {
+    max-width: 470px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.feature {
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 10px 13px;
+    color: var(--cream);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .8px;
+}
+
+.panel {
+    background: rgba(255,255,255,.055);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 35px;
+    backdrop-filter: blur(25px);
+    box-shadow: var(--shadow);
+}
+
+.panel-heading {
+    margin-bottom: 25px;
+}
+
+.small {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.panel-heading h2 {
+    font-size: 25px;
+    font-weight: 900;
+    margin-bottom: 9px;
+}
+
+.panel-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.access-choice {
+    text-align: center;
+    padding: 25px 15px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(0,200,255,.2);
+    border-radius: 18px;
+    background: rgba(0,200,255,.045);
+}
+
+.access-choice h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.access-choice p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.access-actions {
+    display: grid;
+    gap: 12px;
+}
+
+.access-btn {
+    width: 100%;
+    padding: 15px;
+    border-radius: 11px;
+    border: 1px solid var(--blue);
+    background: linear-gradient(100deg, #087ca8, #5140a8);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.access-btn.secondary {
+    background: transparent;
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.access-btn:hover {
+    transform: translateY(-2px);
+}
+
+.hidden-access {
+    display: none !important;
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 5px;
+    background: rgba(0,0,0,.2);
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.tab {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.tab.active {
+    background: var(--gold);
+    color: var(--primary-dark);
+}
+
+.form {
+    display: none;
+}
+
+.form.active {
+    display: block;
+    animation: fadeIn .35s ease;
+}
+
+.field {
+    margin-bottom: 17px;
+}
+
+.field label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 800;
+    color: var(--cream);
+    margin-bottom: 9px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 14px;
+    background: rgba(0,0,0,.2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    color: white;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(213,180,106,.08);
+}
+
+.field input::placeholder {
+    color: #81918C;
+}
+
+.field select option {
+    background: var(--primary-dark);
+    color: white;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(100deg, var(--gold), #B38A43);
+    color: var(--primary-dark);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .7px;
+    transition: .3s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(213,180,106,.18);
+}
+
+.submit-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.message {
+    display: none;
+    padding: 13px;
+    margin-top: 18px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.message.show {
+    display: block;
+}
+
+.message.success {
+    color: #A7F3D0;
+    background: rgba(16,185,129,.1);
+    border: 1px solid rgba(16,185,129,.25);
+}
+
+.message.error {
+    color: #FCA5A5;
+    background: rgba(239,68,68,.1);
+    border: 1px solid rgba(239,68,68,.25);
+}
+
+.message.info {
+    color: #BAE6FD;
+    background: rgba(14,165,233,.1);
+    border: 1px solid rgba(14,165,233,.25);
+}
+
+.status-box {
+    display: none;
+    margin-top: 20px;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    background: rgba(0,0,0,.18);
+}
+
+.status-box.show {
+    display: block;
+    animation: fadeIn .4s ease;
+}
+
+.status-box h3 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.status-label {
+    display: inline-block;
+    padding: 9px 14px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.status-label.pending {
+    color: #FDE68A;
+    background: rgba(245,158,11,.12);
+}
+
+.status-label.approved {
+    color: #A7F3D0;
+    background: rgba(16,185,129,.12);
+}
+
+.status-label.rejected {
+    color: #FCA5A5;
+    background: rgba(239,68,68,.12);
+}
+
+.status-box p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+    margin-bottom: 12px;
+}
+
+.student-details {
+    border-top: 1px solid var(--border);
+    margin-top: 15px;
+    padding-top: 15px;
+}
+
+.student-details div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 11px;
+}
+
+.student-details span:first-child {
+    color: var(--muted);
+}
+
+.student-details span:last-child {
+    color: var(--cream);
+    font-weight: 700;
+    text-align: right;
+}
+
+.logout-btn {
+    margin-top: 18px;
+    padding: 12px 18px;
+    border: 1px solid rgba(239,68,68,.4);
+    border-radius: 9px;
+    background: transparent;
+    color: #FCA5A5;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.back-choice {
+    display: none;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    margin-top: 20px;
+}
+
+.back-choice.show {
+    display: block;
+}
+
+.footer {
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 850px) {
+    .main-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        margin: 35px auto;
+    }
+
+    .hero {
+        text-align: center;
+    }
+
+    .hero-description {
+        margin: auto;
+    }
+
+    .features {
+        justify-content: center;
+    }
+
+    .disc-area {
+        margin: 30px auto;
+    }
+}
+
+@media(max-width: 480px) {
+    .navbar {
+        padding: 14px 4%;
+    }
+
+    .brand img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .brand-text h2 {
+        font-size: 10px;
+    }
+
+    .brand-text p {
+        font-size: 8px;
+    }
+
+    .nav-home {
+        padding: 9px 11px;
+        font-size: 10px;
+    }
+
+    .panel {
+        padding: 23px 18px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<header class="navbar">
+
+    <div class="brand">
+        <img
+            src="images/agaro%20secondary%20school%20logo.png"
+            alt="Agaro Secondary School Logo"
+            onerror="this.style.display='none'"
+        >
+
+        <div class="brand-text">
+            <h2>AGARO SECONDARY SCHOOL</h2>
+            <p>STUDENT PORTAL</p>
+        </div>
+    </div>
+
+    <a href="index.html" class="nav-home">
+        ← Main Website
+    </a>
+
+</header>
+
+<main class="main-container">
+
+    <section class="hero">
+
+        <div class="tag">✦ DIGITAL ACADEMIC EXPERIENCE ✦</div>
+
+        <div class="disc-area">
+            <div class="orbit"></div>
+            <div class="orbit orbit-two"></div>
+
+            <div class="disc">
+                <div class="disc-center">
+                    <img
+                        src="images/agaro%20secondary%20school%20logo.png"
+                        alt="School Logo"
+                        onerror="this.outerHTML='<span class=&quot;fallback&quot;>ASS</span>'"
+                    >
+                </div>
+            </div>
+        </div>
+
+        <h1>
+            YOUR FUTURE<br>
+            <span>STARTS HERE.</span>
+        </h1>
+
+        <p class="hero-description">
+            Welcome to the Agaro Secondary School Student Portal.
+            Connect with your academic journey, access your student
+            account, and become part of our digital learning community.
+        </p>
+
+        <div class="features">
+            <div class="feature">✦ SECURE LOGIN</div>
+            <div class="feature">✦ STUDENT ACCESS</div>
+            <div class="feature">✦ ADMIN APPROVAL</div>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <div class="small">STUDENT ACCESS</div>
+
+            <h2 id="panelTitle">Welcome to Student Portal</h2>
+
+            <p id="panelDescription">
+                Choose an option to continue to your student account.
+            </p>
+        </div>
+
+        <!-- ENTRY CHOICE -->
+
+        <div class="access-choice" id="accessChoice">
+
+            <h3>WELCOME TO STUDENT PORTAL</h3>
+
+            <p>
+                Are you already registered with Agaro Secondary School?
+            </p>
+
+            <div class="access-actions">
+
+                <button class="access-btn" type="button"
+                        onclick="showForm('login')">
+                    YES, I HAVE AN ACCOUNT →
+                </button>
+
+                <button class="access-btn secondary" type="button"
+                        onclick="showForm('register')">
+                    NO, REGISTER ME →
+                </button>
+
+            </div>
+        </div>
+
+        <!-- FORM TABS -->
+
+        <div class="tabs hidden-access" id="formTabs">
+
+            <button class="tab" id="registerTab"
+                    type="button" onclick="showForm('register')">
+                REGISTER
+            </button>
+
+            <button class="tab" id="loginTab"
+                    type="button" onclick="showForm('login')">
+                LOGIN
+            </button>
+
+        </div>
+
+        <!-- REGISTER FORM -->
+
+        <form class="form" id="registerForm">
+
+            <div class="field">
+                <label for="studentName">FULL NAME</label>
+                <input id="studentName" type="text"
+                       placeholder="Enter your full name"
+                       autocomplete="name" required>
+            </div>
+
+            <div class="field">
+                <label for="studentId">STUDENT ID</label>
+                <input id="studentId" type="text"
+                       placeholder="Enter your school student ID"
+                       required>
+            </div>
+
+            <div class="field">
+                <label for="registerEmail">EMAIL ADDRESS</label>
+                <input id="registerEmail" type="email"
+                       placeholder="you@example.com"
+                       autocomplete="email" required>
+            </div>
+
+            <div class="field">
+                <label for="phoneNumber">PHONE NUMBER</label>
+                <input id="phoneNumber" type="tel"
+                       placeholder="+251..."
+                       autocomplete="tel" required>
+            </div>
+
+            <div class="field">
+                <label for="grade">GRADE</label>
+                <select id="grade" required>
+                    <option value="">Select your grade</option>
+                    <option value="9">Grade 9</option>
+                    <option value="10">Grade 10</option>
+                    <option value="11">Grade 11</option>
+                    <option value="12">Grade 12</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="studyGroup">STUDY GROUP</label>
+                <select id="studyGroup" required>
+                    <option value="">Select your study group</option>
+                    <option value="Natural Science">Natural Science</option>
+                    <option value="Social Science">Social Science</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="registerPassword">PASSWORD</label>
+                <input id="registerPassword" type="password"
+                       placeholder="At least 8 characters"
+                       autocomplete="new-password"
+                       minlength="8" required>
+            </div>
+
+            <button class="submit-btn" id="registerButton" type="submit">
+                CREATE STUDENT ACCOUNT →
+            </button>
+
+        </form>
+
+        <!-- LOGIN FORM -->
+
+        <form class="form" id="loginForm">
+
+            <div class="field">
+                <label for="loginEmail">EMAIL ADDRESS</label>
+                <input id="loginEmail" type="email"
+                       placeholder="Enter your registered email"
+                       autocomplete="email" required>
+            </div>
+
+            <div class="field">
+                <label for="loginPassword">PASSWORD</label>
+                <input id="loginPassword" type="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password" required>
+            </div>
+
+            <button class="submit-btn" id="loginButton" type="submit">
+                LOGIN TO PORTAL →
+            </button>
+
+        </form>
+
+        <div class="message" id="message"></div>
+
+        <!-- ACCOUNT STATUS -->
+
+        <div class="status-box" id="statusBox">
+
+            <h3 id="statusTitle">Student Account</h3>
+
+            <div class="status-label" id="statusLabel"></div>
+
+            <p id="statusDescription"></p>
+
+            <div class="student-details" id="studentDetails"></div>
+
+            <button class="logout-btn" id="logoutButton" type="button">
+                LOG OUT
+            </button>
+
+        </div>
+
+        <button class="back-choice" id="backChoice"
+                type="button" onclick="returnToChoice()">
+            ← BACK TO OPTIONS
+        </button>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    AGARO SECONDARY SCHOOL · EXCELLENCE IN EDUCATION
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+"use strict";
+
+/* ==========================================
+   SUPABASE CONFIGURATION
+========================================== */
+
+const SUPABASE_URL =
+    "https://ndjlqjhtwbvmgxufyozm.supabase.co";
+
+const SUPABASE_ANON_KEY =
+    "sb_publishable_uA_FiegprAaWYu_z0_5RyQ_yoaJW2lz";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+/* ==========================================
+   ELEMENTS
+========================================== */
+
+const accessChoice = document.getElementById("accessChoice");
+const formTabs = document.getElementById("formTabs");
+
+const registerForm = document.getElementById("registerForm");
+const loginForm = document.getElementById("loginForm");
+
+const registerTab = document.getElementById("registerTab");
+const loginTab = document.getElementById("loginTab");
+
+const panelTitle = document.getElementById("panelTitle");
+const panelDescription = document.getElementById("panelDescription");
+
+const messageBox = document.getElementById("message");
+const statusBox = document.getElementById("statusBox");
+
+const backChoice = document.getElementById("backChoice");
+
+let currentUser = null;
+
+/* ==========================================
+   MESSAGE SYSTEM
+========================================== */
+
+function showMessage(message, type = "info") {
+    messageBox.textContent = message;
+    messageBox.className = "message show " + type;
+}
+
+function clearMessage() {
+    messageBox.textContent = "";
+    messageBox.className = "message";
+}
+
+/* ==========================================
+   FORM SWITCHING
+========================================== */
+
+function showForm(type) {
+
+    clearMessage();
+
+    accessChoice.classList.add("hidden-access");
+    formTabs.classList.remove("hidden-access");
+
+    statusBox.classList.remove("show");
+    backChoice.classList.add("show");
+
+    registerForm.classList.remove("active");
+    loginForm.classList.remove("active");
+
+    registerTab.classList.remove("active");
+    loginTab.classList.remove("active");
+
+    if (type === "register") {
+
+        registerForm.classList.add("active");
+        registerTab.classList.add("active");
+
+        panelTitle.textContent = "Create Account";
+        panelDescription.textContent =
+            "Register your student account to begin.";
+
+    } else {
+
+        loginForm.classList.add("active");
+        loginTab.classList.add("active");
+
+        panelTitle.textContent = "Student Login";
+        panelDescription.textContent =
+            "Enter your registered email and password.";
+
+    }
+}
+
+/* ==========================================
+   RETURN TO ENTRY CHOICE
+========================================== */
+
+function returnToChoice() {
+
+    if (currentUser) return;
+
+    clearMessage();
+
+    registerForm.classList.remove("active");
+    loginForm.classList.remove("active");
+
+    formTabs.classList.add("hidden-access");
+    accessChoice.classList.remove("hidden-access");
+
+    statusBox.classList.remove("show");
+    backChoice.classList.remove("show");
+
+    panelTitle.textContent = "Welcome to Student Portal";
+    panelDescription.textContent =
+        "Choose an option to continue to your student account.";
+}
+
+/* ==========================================
+   BUTTON LOADING
+========================================== */
+
+function setButtonLoading(button, loading, originalText) {
+
+    button.disabled = loading;
+    button.textContent = loading ? "PLEASE WAIT..." : originalText;
+
+}
+
+/* ==========================================
+   REGISTRATION
+========================================== */
+
+registerForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+    clearMessage();
+
+    const name = document.getElementById("studentName").value.trim();
+    const studentId = document.getElementById("studentId").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const phone = document.getElementById("phoneNumber").value.trim();
+    const grade = document.getElementById("grade").value;
+    const studyGroup = document.getElementById("studyGroup").value;
+    const password = document.getElementById("registerPassword").value;
+
+    if (!name || !studentId || !email || !phone ||
+        !grade || !studyGroup || !password) {
+
+        showMessage("Please complete all required fields.", "error");
+        return;
+    }
+
+    if (password.length < 8) {
+        showMessage("Your password must contain at least 8 characters.", "error");
+        return;
+    }
+
+    const button = document.getElementById("registerButton");
+
+    setButtonLoading(
+        button,
+        true,
+        "CREATE STUDENT ACCOUNT →"
+    );
+
+    try {
+
+        const { data, error } = await supabaseClient.auth.signUp({
+
+            email: email,
+            password: password,
+
+            options: {
+                data: {
+                    account_type: "student",
+                    student_name: name,
+                    student_id: studentId,
+                    grade: grade,
+                    study_group: studyGroup,
+                    phone_number: phone
+                }
+            }
+
+        });
+
+        if (error) throw error;
+
+        if (data.user && data.session) {
+
+            currentUser = data.user;
+
+            showMessage(
+                "Your account has been created. Your account is awaiting school administration approval.",
+                "success"
+            );
+
+            await loadStudentStatus(data.user.id);
+
+        } else {
+
+            showMessage(
+                "Registration submitted. Please check your email and confirm your account if email confirmation is enabled. Your account will remain pending until the school approves it.",
+                "success"
+            );
+
+        }
+
+    } catch (error) {
+
+        showMessage(error.message || "Registration failed.", "error");
+
+    } finally {
+
+        setButtonLoading(
+            button,
+            false,
+            "CREATE STUDENT ACCOUNT →"
+        );
+
+    }
+
+});
+
+/* ==========================================
+   LOGIN
+========================================== */
+
+loginForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+    clearMessage();
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const button = document.getElementById("loginButton");
+
+    setButtonLoading(
+        button,
+        true,
+        "LOGIN TO PORTAL →"
+    );
+
+    try {
+
+        const { data, error } =
+            await supabaseClient.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
+
+        if (error) throw error;
+
+        currentUser = data.user;
+
+        showMessage("Login successful. Checking your account status...", "info");
+
+        await loadStudentStatus(data.user.id);
+
+    } catch (error) {
+
+        showMessage(
+            error.message || "Login failed. Check your email and password.",
+            "error"
+        );
+
+    } finally {
+
+        setButtonLoading(
+            button,
+            false,
+            "LOGIN TO PORTAL →"
+        );
+
+    }
+
+});
+
+/* ==========================================
+   LOAD STUDENT ACCOUNT STATUS
+========================================== */
+
+async function loadStudentStatus(userId) {
+
+    accessChoice.classList.add("hidden-access");
+    formTabs.classList.add("hidden-access");
+
+    registerForm.classList.remove("active");
+    loginForm.classList.remove("active");
+
+    backChoice.classList.remove("show");
+
+    clearMessage();
+
+    statusBox.classList.remove("show");
+
+    try {
+
+        const { data, error } = await supabaseClient
+            .from("students")
+            .select("student_name, student_id, grade, study_group, approval_status")
+            .eq("auth_user_id", userId)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data) {
+
+            showMessage(
+                "Your login was successful, but your student record was not found. Please contact the school administration.",
+                "error"
+            );
+
+            statusBox.classList.remove("show");
+            return;
+        }
+
+        const status = String(data.approval_status || "pending").toLowerCase();
+
+        document.getElementById("statusTitle").textContent =
+            "Welcome, " + (data.student_name || "Student");
+
+        const statusLabel = document.getElementById("statusLabel");
+
+        statusLabel.className = "status-label " + status;
+
+        const statusDescription =
+            document.getElementById("statusDescription");
+
+        if (status === "approved") {
+
+            statusLabel.textContent = "✓ APPROVED";
+
+            statusDescription.textContent =
+                "Your student account has been approved by the school administration. Your account is active.";
+
+        } else if (status === "rejected") {
+
+            statusLabel.textContent = "✕ REJECTED";
+
+            statusDescription.textContent =
+                "Your registration has not been approved. Please contact the school administration for assistance.";
+
+        } else {
+
+            statusLabel.textContent = "⌛ PENDING APPROVAL";
+
+            statusDescription.textContent =
+                "Your registration has been received. Please wait until the school administration reviews and approves your account.";
+
+        }
+
+        document.getElementById("studentDetails").innerHTML = "";
+
+        const details = [
+            ["Student Name", data.student_name || "Not available"],
+            ["Student ID", data.student_id || "Not available"],
+            ["Grade", data.grade ? "Grade " + data.grade : "Not available"],
+            ["Study Group", data.study_group || "Not available"]
+        ];
+
+        details.forEach(function(item) {
+
+            const row = document.createElement("div");
+
+            const label = document.createElement("span");
+            label.textContent = item[0];
+
+            const value = document.createElement("span");
+            value.textContent = item[1];
+
+            row.appendChild(label);
+            row.appendChild(value);
+
+            document.getElementById("studentDetails").appendChild(row);
+
+        });
+
+        panelTitle.textContent = "Student Account";
+        panelDescription.textContent =
+            "Your account information and approval status.";
+
+        statusBox.classList.add("show");
+
+    } catch (error) {
+
+        showMessage(
+            "Could not load your student status: " + error.message,
+            "error"
+        );
+
+    }
+
+}
+
+/* ==========================================
+   LOGOUT
+========================================== */
+
+document.getElementById("logoutButton").addEventListener(
+    "click",
+    async function() {
+
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+            showMessage(error.message, "error");
+            return;
+        }
+
+        currentUser = null;
+
+        statusBox.classList.remove("show");
+
+        registerForm.reset();
+        loginForm.reset();
+
+        returnToChoice();
+
+        showMessage(
+            "You have successfully logged out.",
+            "success"
+        );
+
+    }
+);
+
+/* ==========================================
+   CHECK EXISTING SESSION
+========================================== */
+
+async function initializePortal() {
+
+    try {
+
+        const { data, error } =
+            await supabaseClient.auth.getSession();
+
+        if (error) throw error;
+
+        if (data.session && data.session.user) {
+
+            currentUser = data.session.user;
+
+            await loadStudentStatus(data.session.user.id);
+
+        }
+
+    } catch (error) {
+
+        showMessage(
+            "Unable to check your session: " + error.message,
+            "error"
+        );
+
+    }
+
+}
+
+/* ==========================================
+   AUTH STATE CHANGES
+========================================== */
+
+supabaseClient.auth.onAuthStateChange(function(event, session) {
+
+    if (event === "SIGNED_OUT") {
+
+        currentUser = null;
+
+        statusBox.classList.remove("show");
+        returnToChoice();
+
+    }
+
+});
+
+initializePortal();
+
+</script>
+
+</body>
+</html>

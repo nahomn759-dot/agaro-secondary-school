@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050816">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="images/logo.svg">
+<title>Director Portal | Agaro Secondary School</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#050816;
+ --panel:rgba(13,20,42,.88);
+ --blue:#00c8ff;
+ --purple:#8b5cf6;
+ --gold:#e6c779;
+ --white:#f4f7ff;
+ --muted:#9aa7c4;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ min-height:100vh;
+ font-family:Inter,sans-serif;
+ background:var(--bg);
+ color:var(--white);
+ overflow-x:hidden;
+}
+
+body:before,body:after{
+ content:"";
+ position:fixed;
+ width:600px;
+ height:600px;
+ border-radius:50%;
+ pointer-events:none;
+ z-index:0;
+}
+
+body:before{
+ top:-230px;
+ left:-200px;
+ background:radial-gradient(circle,rgba(0,200,255,.17),transparent 70%);
+}
+
+body:after{
+ bottom:-250px;
+ right:-200px;
+ background:radial-gradient(circle,rgba(139,92,246,.2),transparent 70%);
+}
+
+.page{
+ position:relative;
+ z-index:1;
+ min-height:100vh;
+}
+
+/* NAVBAR */
+
+.navbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:20px 6%;
+ border-bottom:1px solid rgba(255,255,255,.07);
+ backdrop-filter:blur(20px);
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.brand img{
+ width:47px;
+ height:47px;
+ object-fit:contain;
+}
+
+.brand h2{
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+
+.brand p{
+ color:var(--gold);
+ font-size:9px;
+ letter-spacing:2px;
+ margin-top:5px;
+}
+
+.nav-home{
+ text-decoration:none;
+ color:var(--muted);
+ border:1px solid rgba(255,255,255,.13);
+ padding:10px 17px;
+ border-radius:30px;
+ font-size:11px;
+ transition:.3s;
+}
+
+.nav-home:hover{
+ color:var(--blue);
+ border-color:var(--blue);
+}
+
+/* MAIN */
+
+.main{
+ max-width:1250px;
+ margin:auto;
+ min-height:calc(100vh - 100px);
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ align-items:center;
+ gap:60px;
+ padding:55px 6%;
+}
+
+/* HERO */
+
+.hero{text-align:center}
+
+.tag{
+ display:inline-block;
+ padding:9px 16px;
+ border:1px solid rgba(0,200,255,.25);
+ background:rgba(0,200,255,.06);
+ border-radius:50px;
+ color:var(--blue);
+ font-size:9px;
+ font-weight:800;
+ letter-spacing:3px;
+ margin-bottom:32px;
+}
+
+.disc-area{
+ position:relative;
+ width:275px;
+ height:275px;
+ margin:0 auto 32px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.orbit{
+ position:absolute;
+ inset:0;
+ border:1px solid rgba(0,200,255,.2);
+ border-radius:50%;
+ animation:spin 12s linear infinite;
+}
+
+.orbit:before{
+ content:"";
+ position:absolute;
+ top:-5px;
+ left:50%;
+ width:10px;
+ height:10px;
+ border-radius:50%;
+ background:var(--blue);
+ box-shadow:0 0 20px var(--blue);
+}
+
+.orbit.two{
+ inset:20px;
+ border-color:rgba(139,92,246,.35);
+ animation:spin 9s linear infinite reverse;
+}
+
+.orbit.two:before{
+ background:var(--purple);
+ box-shadow:0 0 20px var(--purple);
+}
+
+.disc{
+ width:205px;
+ height:205px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ border-radius:50%;
+ background:repeating-radial-gradient(circle,#11182c 0,#11182c 3px,#080c19 4px,#080c19 6px);
+ border:2px solid rgba(255,255,255,.12);
+ box-shadow:0 0 40px rgba(0,200,255,.16),inset 0 0 25px #000;
+ animation:spin 25s linear infinite;
+}
+
+.disc-center{
+ width:100px;
+ height:100px;
+ border-radius:50%;
+ background:linear-gradient(145deg,#102b54,#050816);
+ border:2px solid var(--gold);
+ display:grid;
+ place-items:center;
+ overflow:hidden;
+ box-shadow:0 0 25px rgba(230,199,121,.3);
+}
+
+.disc-center img{
+ width:75%;
+ height:75%;
+ object-fit:contain;
+}
+
+.disc-center span{
+ color:var(--gold);
+ font-family:Orbitron,sans-serif;
+ font-weight:900;
+}
+
+@keyframes spin{
+ to{transform:rotate(360deg)}
+}
+
+.hero h1{
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(25px,4vw,39px);
+ line-height:1.45;
+ font-weight:900;
+}
+
+.hero h1 span{
+ background:linear-gradient(90deg,var(--blue),#a78bfa,var(--gold));
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+
+.hero-description{
+ max-width:420px;
+ margin:17px auto;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+
+.features{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:9px;
+ margin-top:24px;
+}
+
+.feature{
+ padding:9px 12px;
+ border:1px solid rgba(255,255,255,.08);
+ background:rgba(255,255,255,.025);
+ color:#b8c6e5;
+ border-radius:30px;
+ font-size:9px;
+}
+
+/* LOGIN CARD */
+
+.panel{
+ width:100%;
+ max-width:470px;
+ margin:auto;
+ padding:36px;
+ border-radius:23px;
+ border:1px solid rgba(255,255,255,.1);
+ background:var(--panel);
+ backdrop-filter:blur(25px);
+ box-shadow:0 25px 80px rgba(0,0,0,.4);
+ animation:appear .8s ease both;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(22px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.panel-heading{margin-bottom:29px}
+
+.panel-heading .small{
+ color:var(--blue);
+ font-size:9px;
+ letter-spacing:3px;
+ font-weight:900;
+}
+
+.panel-heading h2{
+ font-size:29px;
+ font-weight:900;
+ margin-top:13px;
+}
+
+.panel-heading p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+ margin-top:10px;
+}
+
+.field{margin-bottom:21px}
+
+.field label{
+ display:block;
+ color:#b9c5df;
+ font-size:10px;
+ font-weight:700;
+ letter-spacing:1px;
+ margin-bottom:9px;
+}
+
+.input-wrap{position:relative}
+
+.field input{
+ width:100%;
+ height:52px;
+ padding:0 15px;
+ border:1px solid rgba(255,255,255,.1);
+ border-radius:10px;
+ background:#080e20;
+ color:white;
+ font-family:inherit;
+ font-size:12px;
+ outline:none;
+ transition:.3s;
+}
+
+.field input:focus{
+ border-color:var(--blue);
+ box-shadow:0 0 0 3px rgba(0,200,255,.09);
+}
+
+.field input::placeholder{color:#596783}
+
+.password-input{padding-right:75px!important}
+
+.toggle{
+ position:absolute;
+ right:12px;
+ top:50%;
+ transform:translateY(-50%);
+ border:0;
+ background:none;
+ color:var(--blue);
+ font-size:10px;
+ font-weight:900;
+ cursor:pointer;
+ padding:9px;
+}
+
+.submit-btn{
+ width:100%;
+ height:53px;
+ border:0;
+ border-radius:11px;
+ margin-top:6px;
+ color:white;
+ background:linear-gradient(100deg,#087da7,#5942b9);
+ font-family:inherit;
+ font-size:11px;
+ font-weight:900;
+ letter-spacing:1px;
+ cursor:pointer;
+ box-shadow:0 8px 25px rgba(0,140,255,.17);
+ transition:.3s;
+}
+
+.submit-btn:hover{
+ transform:translateY(-2px);
+ box-shadow:0 12px 30px rgba(0,140,255,.25);
+}
+
+.submit-btn:disabled{
+ opacity:.6;
+ cursor:wait;
+ transform:none;
+}
+
+.message{
+ display:none;
+ margin-top:17px;
+ padding:13px;
+ border-radius:10px;
+ font-size:11px;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+}
+
+.message.error{
+ display:block;
+ color:#fca5a5;
+ background:rgba(239,68,68,.1);
+ border:1px solid rgba(239,68,68,.2);
+}
+
+.message.success{
+ display:block;
+ color:#6ee7b7;
+ background:rgba(16,185,129,.1);
+ border:1px solid rgba(16,185,129,.2);
+}
+
+.security{
+ display:flex;
+ gap:13px;
+ align-items:center;
+ margin-top:26px;
+ padding:15px;
+ border:1px solid rgba(255,255,255,.08);
+ border-radius:12px;
+ background:rgba(255,255,255,.025);
+}
+
+.security-icon{
+ width:39px;
+ height:39px;
+ display:grid;
+ place-items:center;
+ border-radius:10px;
+ background:rgba(0,200,255,.08);
+ font-size:19px;
+}
+
+.security strong{
+ display:block;
+ font-size:10px;
+ color:#dce6f7;
+}
+
+.security p{
+ color:var(--muted);
+ font-size:9px;
+ line-height:1.7;
+ margin-top:5px;
+}
+
+.back{
+ display:block;
+ margin-top:24px;
+ text-align:center;
+ color:var(--muted);
+ font-size:10px;
+ font-weight:700;
+ text-decoration:none;
+}
+
+.back:hover{color:var(--blue)}
+
+.footer{
+ text-align:center;
+ padding:20px;
+ color:#596783;
+ font-size:9px;
+ letter-spacing:1px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+ .main{
+  grid-template-columns:1fr;
+  gap:40px;
+  max-width:570px;
+  padding:40px 5%;
+ }
+ .hero h1{font-size:29px}
+ .disc-area{width:240px;height:240px}
+ .disc{width:180px;height:180px}
+ .panel{padding:28px 23px}
+}
+
+@media(max-width:420px){
+ .navbar{padding:16px 5%}
+ .brand img{width:39px;height:39px}
+ .brand h2{font-size:10px}
+ .brand p{font-size:8px}
+ .nav-home{padding:8px 11px;font-size:9px}
+ .panel{padding:25px 19px}
+ .panel-heading h2{font-size:25px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  scroll-behavior:auto!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<header class="navbar">
+ <div class="brand">
+  <img src="images/agaro%20secondary%20school%20logo.png"
+       alt="School Logo"
+       onerror="this.style.display='none'">
+  <div>
+   <h2>AGARO SECONDARY SCHOOL</h2>
+   <p>DIRECTOR PORTAL</p>
+  </div>
+ </div>
+
+ <a href="index.html" class="nav-home">← MAIN WEBSITE</a>
+</header>
+
+<main class="main">
+
+<section class="hero">
+
+ <div class="tag">✦ OFFICIAL ADMINISTRATION PORTAL ✦</div>
+
+ <div class="disc-area">
+  <div class="orbit"></div>
+  <div class="orbit two"></div>
+
+  <div class="disc">
+   <div class="disc-center">
+    <img src="images/agaro%20secondary%20school%20logo.png"
+         alt="School Logo"
+         onerror="this.outerHTML='<span>ASS</span>'">
+   </div>
+  </div>
+ </div>
+
+ <h1>LEADING TODAY.<br><span>INSPIRING TOMORROW.</span></h1>
+
+ <p class="hero-description">
+  Welcome to the official leadership portal of
+  Agaro Secondary School. Access your authorized
+  administration account through a secure platform.
+ </p>
+
+ <div class="features">
+  <div class="feature">✦ SECURE ACCESS</div>
+  <div class="feature">✦ DIRECTOR CONTROL</div>
+  <div class="feature">✦ SCHOOL LEADERSHIP</div>
+ </div>
+
+</section>
+
+<section class="panel">
+
+ <div class="panel-heading">
+  <div class="small">DIRECTORS ONLY · SECURE ACCESS</div>
+  <h2>Welcome Back.</h2>
+  <p>Sign in using your authorized school director account.</p>
+ </div>
+
+ <form id="loginForm">
+
+  <div class="field">
+   <label for="email">EMAIL ADDRESS</label>
+   <input type="email" id="email"
+          placeholder="Enter your email address"
+          autocomplete="username" required>
+  </div>
+
+  <div class="field">
+   <label for="password">PASSWORD</label>
+
+   <div class="input-wrap">
+    <input type="password" id="password"
+           class="password-input"
+           placeholder="Enter your password"
+           autocomplete="current-password" required>
+
+    <button type="button" class="toggle"
+            id="togglePassword"
+            aria-label="Show password"
+            aria-pressed="false">SHOW</button>
+   </div>
+  </div>
+
+  <button type="submit" class="submit-btn" id="loginBtn">
+   SIGN IN TO DASHBOARD →
+  </button>
+
+  <div class="message" id="message" role="alert"></div>
+
+ </form>
+
+ <div class="security">
+  <div class="security-icon">🔐</div>
+  <div>
+   <strong>SECURE ADMINISTRATION ACCESS</strong>
+   <p>
+    Your account is verified through Supabase.
+    Only authorized school directors can access this portal.
+   </p>
+  </div>
+ </div>
+
+ <a href="index.html" class="back">← BACK TO SCHOOL WEBSITE</a>
+
+</section>
+
+</main>
+
+<footer class="footer">
+ AGARO SECONDARY SCHOOL · EXCELLENCE IN EDUCATION · EST. 1971
+</footer>
+
+</div>
+
+<script>
+"use strict";
+
+/* SUPABASE CONFIGURATION */
+
+const SUPABASE_URL =
+ "https://ndjlqjhtwbvmgxufyozm.supabase.co";
+
+const SUPABASE_ANON_KEY =
+ "sb_publishable_uA_FiegprAaWYu_z0_5RyQ_yoaJW2lz";
+
+const supabaseClient = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_ANON_KEY
+);
+
+/* ELEMENTS */
+
+const loginForm = document.getElementById("loginForm");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const loginBtn = document.getElementById("loginBtn");
+const togglePassword = document.getElementById("togglePassword");
+const messageBox = document.getElementById("message");
+
+/* SHOW / HIDE PASSWORD */
+
+togglePassword.addEventListener("click",function(){
+
+ const isHidden = passwordInput.type === "password";
+
+ passwordInput.type = isHidden ? "text" : "password";
+
+ togglePassword.textContent = isHidden ? "HIDE" : "SHOW";
+
+ togglePassword.setAttribute(
+  "aria-label",
+  isHidden ? "Hide password" : "Show password"
+ );
+
+ togglePassword.setAttribute(
+  "aria-pressed",
+  String(isHidden)
+ );
+});
+
+/* MESSAGE */
+
+function showMessage(text,type){
+ messageBox.textContent = text;
+ messageBox.className = "message " + type;
+}
+
+/* LOGIN */
+
+loginForm.addEventListener("submit",async function(event){
+
+ event.preventDefault();
+
+ const email = emailInput.value.trim();
+ const password = passwordInput.value;
+
+ if(!email || !password){
+  showMessage("Please enter your email and password.","error");
+  return;
+ }
+
+ loginBtn.disabled = true;
+ loginBtn.textContent = "VERIFYING ACCOUNT...";
+
+ let redirecting = false;
+
+ try{
+
+  const {data,error} =
+   await supabaseClient.auth.signInWithPassword({
+    email:email,
+    password:password
+   });
+
+  if(error) throw error;
+
+  if(!data.user){
+   throw new Error("Unable to verify your account.");
+  }
+
+  const {data:isAdmin,error:adminError} =
+   await supabaseClient.rpc("is_school_admin");
+
+  if(adminError){
+   await supabaseClient.auth.signOut();
+   throw new Error("Could not verify director permissions. Please try again.");
+  }
+
+  if(isAdmin !== true){
+   await supabaseClient.auth.signOut();
+   throw new Error("This account is not authorized to access the director dashboard.");
+  }
+
+  showMessage("Login successful. Opening dashboard...","success");
+
+  redirecting = true;
+
+  loginBtn.textContent = "OPENING DASHBOARD...";
+
+  window.location.replace("admin.html");
+
+ }catch(error){
+
+  let errorText = error.message || "Something went wrong.";
+
+  if(errorText === "Invalid login credentials"){
+   errorText = "Incorrect email or password.";
+  }
+
+  showMessage(errorText,"error");
+
+  loginBtn.disabled = false;
+  loginBtn.textContent = "SIGN IN TO DASHBOARD →";
+
+ }
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#041a35">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+<title>Administration Dashboard | Agaro Secondary School</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="admin.css">
+
+<style>
+:root {
+    --navy: #041a35;
+    --blue: #082b55;
+    --gold: #e9b949;
+    --bg: #f3f6fb;
+    --text: #172338;
+    --muted: #6b778c;
+    --white: #fff;
+    --border: #e5eaf1;
+    --red: #c0392b;
+    --green: #16845b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+.layout {
+    min-height: 100vh;
+    display: flex;
+}
+
+.sidebar {
+    width: 255px;
+    background: var(--navy);
+    color: white;
+    padding: 24px 16px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 24px;
+    border-bottom: 1px solid #ffffff20;
+}
+
+.logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--navy);
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 20px;
+}
+
+.brand h2 {
+    font: 800 15px Montserrat, sans-serif;
+    margin: 0;
+}
+
+.brand small {
+    display: block;
+    color: #c4d2e5;
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    margin-top: 4px;
+}
+
+.nav-label {
+    font-size: 10px;
+    color: #9fb2cb;
+    letter-spacing: 1.5px;
+    margin: 24px 10px 10px;
+}
+
+.nav button {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: #dbe5f2;
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 9px;
+    margin: 3px 0;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.nav button:hover,
+.nav button.active {
+    background: #123a67;
+    color: white;
+}
+
+.nav button.active {
+    border-left: 3px solid var(--gold);
+}
+
+.nav .external {
+    color: #e9c76f;
+}
+
+.main {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    padding: 28px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.topbar h1 {
+    font: 800 24px Montserrat, sans-serif;
+    margin: 0;
+}
+
+.topbar p {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-badge {
+    width: 38px;
+    height: 38px;
+    background: #dce8f8;
+    color: var(--blue);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.btn {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.btn-primary {
+    background: var(--blue);
+    color: white;
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.btn-danger {
+    background: #fde8e6;
+    color: var(--red);
+}
+
+.btn-light {
+    background: #eef2f7;
+    color: var(--text);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.stat, .panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+    box-shadow: 0 4px 14px #122b4a05;
+}
+
+.stat small {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.stat h2 {
+    font-size: 28px;
+    margin: 12px 0 4px;
+    color: var(--blue);
+}
+
+.stat span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.panel {
+    margin-bottom: 20px;
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.panel-head h2 {
+    font: 700 17px Montserrat, sans-serif;
+    margin: 0;
+}
+
+.panel-head p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 5px 0 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.field input,
+.field textarea,
+.field select {
+    width: 100%;
+    border: 1px solid #d9e1ec;
+    border-radius: 8px;
+    padding: 11px;
+    background: white;
+    color: var(--text);
+    outline: none;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+    border-color: #4276b5;
+}
+
+.field textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th, td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+th {
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+}
+
+td {
+    max-width: 350px;
+    overflow-wrap: anywhere;
+}
+
+.pill {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 20px;
+    background: #e9f1fb;
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.empty {
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.notice {
+    display: none;
+    border-radius: 9px;
+    padding: 12px 14px;
+    font-size: 12px;
+    margin-bottom: 16px;
+}
+
+.notice.show {
+    display: block;
+}
+
+.notice.error {
+    background: #fde8e6;
+    color: #9e261b;
+}
+
+.notice.success {
+    background: #e5f6ee;
+    color: #116b49;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.mobile-menu {
+    display: none;
+}
+
+#gate {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    text-align: center;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+#gate a {
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.thumb {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    object-fit: cover;
+    vertical-align: middle;
+    margin-right: 8px;
+    background: #eef2f7;
+}
+
+.hint {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 220px;
+    }
+
+    .main {
+        margin-left: 220px;
+        width: calc(100% - 220px);
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 12px;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .brand {
+        padding-bottom: 12px;
+    }
+
+    .nav-label {
+        margin: 12px 8px 6px;
+    }
+
+    .nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .mobile-menu {
+        display: block;
+        margin-left: auto;
+        border: 0;
+        background: #123a67;
+        color: #fff;
+        padding: 9px 13px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    .menu-body {
+        display: none;
+    }
+
+    .menu-body.open {
+        display: block;
+    }
+
+    .nav button {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .main {
+        margin: 0;
+        width: 100%;
+        padding: 16px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+    }
+
+    .user-area {
+        gap: 6px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat {
+        padding: 14px;
+    }
+
+    .stat h2 {
+        font-size: 23px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+<body>
+  <div id="gate">
+    <div style="background:white;padding:30px;border-radius:15px;width:100%;max-width:400px;box-shadow:0 8px 30px #0001">
+        <h2 style="color:#082b55;margin-top:0">Administrator Login</h2>
+        <p style="color:#6b778c;font-size:13px">Agaro Secondary School</p>
+
+        <form id="loginForm">
+            <div style="text-align:left;margin-bottom:15px">
+                <label for="loginEmail">Email</label>
+                <input id="loginEmail" name="email" type="email" required autocomplete="username"
+                style="display:block;width:100%;padding:12px;margin-top:6px;border:1px solid #ddd;border-radius:8px">
+            </div>
+
+            <div style="text-align:left;margin-bottom:18px">
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" name="password" type="password" required autocomplete="current-password"
+                style="display:block;width:100%;padding:12px;margin-top:6px;border:1px solid #ddd;border-radius:8px">
+            </div>
+
+            <button type="submit" style="width:100%;padding:13px;background:#082b55;color:white;border:0;border-radius:8px;font-weight:bold">
+                Login
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="layout" id="dashboard">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="logo">A</div>
+            <div>
+                <h2>AGARO SECONDARY</h2>
+                <small>ADMINISTRATION</small>
+            </div>
+            <button class="mobile-menu" id="menuBtn" type="button">☰ Menu</button>
+        </div>
+
+        <div class="menu-body" id="menuBody">
+            <div class="nav-label">MAIN MENU</div>
+
+            <nav class="nav" id="navigation">
+                <button class="active" data-section="overview">▦ Dashboard Overview</button>
+                <button data-section="news">▤ School News</button>
+                <button data-section="directors">♙ School Directors</button>
+                <button data-section="teachers">♧ Teachers</button>
+                <button data-section="students">♧ Students</button>
+                <button data-section="achievers">★ High Achievers</button>
+                <button data-section="groups">▣ Study Groups</button>
+                <button data-section="videos">▶ School Videos</button>
+                <button data-section="feedback">✉ Website Feedback</button>
+                <button class="external" onclick="window.open('index.html','_blank')">↗ View Website</button>
+            </nav>
+
+            <div class="nav-label">ACCOUNT</div>
+
+            <nav class="nav">
+                <button id="logoutBtn">⇥ Sign Out</button>
+            </nav>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard Overview</h1>
+                <p>Manage Agaro Secondary School website information.</p>
+            </div>
+
+            <div class="user-area">
+                <div class="user-badge">AD</div>
+                <div>
+                    <strong style="font-size:12px">Administrator</strong>
+                    <div class="muted" style="font-size:10px">Authorized access</div>
+                </div>
+            </div>
+        </header>
+
+        <div id="notice" class="notice"></div>
+
+        <section class="section active" id="overview">
+            <div class="stats">
+                <div class="stat"><small>School News</small><h2 id="countNews">—</h2><span>Published entries</span></div>
+                <div class="stat"><small>Teachers</small><h2 id="countTeachers">—</h2><span>Teacher records</span></div>
+                <div class="stat"><small>Students</small><h2 id="countStudents">—</h2><span>Student records</span></div>
+                <div class="stat"><small>High Achievers</small><h2 id="countAchievers">—</h2><span>Achievement records</span></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2>Welcome to the Administration Dashboard</h2>
+                        <p>Manage school content using the menu.</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="showSection('news')">Manage School News →</button>
+            </div>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2>Recent School News</h2>
+                        <p>Latest news items.</p>
+                    </div>
+                    <button class="btn btn-light" onclick="loadNews(true)">Refresh</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Title</th><th>Category</th><th>Date</th></tr></thead>
+                        <tbody id="recentNews"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="news">
+            <div class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 id="newsFormHeading">Add School News</h2>
+                        <p>Create or update a news item.</p>
+                    </div>
+                </div>
+
+                <form id="newsForm">
+                    <input type="hidden" id="newsId">
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="newsTitle">Title *</label>
+                            <input id="newsTitle" required maxlength="180" placeholder="News headline">
+                        </div>
+
+                        <div class="field">
+                            <label for="newsCategory">Category *</label>
+                            <select id="newsCategory" required>
+                                <option>Announcement</option>
+                                <option>Academic News</option>
+                                <option>School Events</option>
+                                <option>Admission</option>
+                                <option>General</option>
+                            </select>
+                        </div>
+
+                        <div class="field full">
+                            <label for="newsContent">Content *</label>
+                            <textarea id="newsContent" required placeholder="Write the news details..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button class="btn btn-gold" type="submit" id="newsSubmit">Publish News</button>
+                        <button class="btn btn-light" type="button" id="newsCancel" style="display:none" onclick="resetNewsForm()">Cancel Edit</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2>News Management</h2>
+                        <p>Search, edit, or remove news items.</p>
+                    </div>
+                    <button class="btn btn-light" onclick="loadNews()">Refresh</button>
+                </div>
+
+                <div class="field" style="margin-bottom:12px">
+                    <input id="newsSearch" placeholder="Search news by title or category...">
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Title</th><th>Category</th><th>Created</th><th>Actions</th></tr></thead>
+                        <tbody id="newsRows"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="directors">
+            <div class="section-header"><h2>School Directors</h2><p>Manage school directors</p></div>
+            <div id="directorRows"></div>
+        </section>
+
+        <section class="section" id="teachers">
+            <div class="section-header"><h2>School Teachers</h2><p>Manage teachers</p></div>
+            <div id="teacherRows"></div>
+        </section>
+
+        <section class="section" id="students">
+            <div class="section-header"><h2>Students</h2><p>Manage student records</p></div>
+            <div id="studentRows"></div>
+        </section>
+
+        <section class="section" id="achievers">
+            <div class="section-header"><h2>High Achievers</h2><p>Manage outstanding students</p></div>
+            <div id="achieverRows"></div>
+        </section>
+
+        <section class="section" id="groups">
+            <div class="section-header"><h2>Study Groups</h2><p>Manage study groups and members</p></div>
+            <div id="groupRows"></div>
+        </section>
+
+        <section class="section" id="videos">
+            <div class="section-header"><h2>Educational Videos</h2><p>Manage school videos</p></div>
+            <div id="videoRows"></div>
+        </section>
+
+        <section class="section" id="feedback">
+            <div class="section-header"><h2>Website Feedback</h2><p>View visitor messages</p></div>
+            <div id="feedbackRows"></div>
+        </section>
+    </main>
+</div>
+
+<script>
+/* =========================================
+   AGARO SECONDARY SCHOOL
+   ADMIN DASHBOARD JAVASCRIPT
+   PART 3/5: CORE + NEWS MANAGEMENT
+========================================= */
+
+const SUPABASE_URL = "https://ndjlqjhtwbvmgxufyozm.supabase.co";
+const SUPABASE_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+const $ = (id) => document.getElementById(id);
+
+function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[char]));
+}
+
+function dateText(value) {
+    if (!value) return "N/A";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "N/A";
+
+    return date.toLocaleDateString();
+}
+
+function notify(message, type = "success") {
+ const box = $("notice");
+
+    if (!box) {
+        alert(message);
+        return;
+    }
+
+    box.textContent = message;
+box.className = "notice show " + type;
+box.style.display = "";
+
+    setTimeout(() => {
+        box.style.display = "none";
+    }, 3500);
+}
+
+function showSection(sectionName) {
+    document.querySelectorAll(".section").forEach((section) => {
+    section.classList.remove("active");
+});
+
+    const selected = $(sectionName);
+if (selected) {
+    selected.classList.add("active");
+}
+    document.querySelectorAll("[data-section]").forEach((button) => {
+        button.classList.toggle(
+            "active",
+            button.dataset.section === sectionName
+        );
+    });
+}
+
+async function requireAdmin() {
+    const { data, error } = await supabaseClient.rpc("is_school_admin");
+
+    if (error) {
+        console.error("Admin verification error:", error);
+        return false;
+    }
+
+    return data === true;
+}
+
+async function countRows(tableName) {
+    const { count, error } = await supabaseClient
+        .from(tableName)
+        .select("*", { count: "exact", head: true });
+
+    if (error) {
+        console.error("Count error:", tableName, error);
+        return 0;
+    }
+
+    return count || 0;
+}
+
+
+async function loadOverview() {
+    const [
+        teachers,
+        students,
+        news,
+        achievers
+    ] = await Promise.all([
+        countRows("school_teachers"),
+        countRows("students"),
+        countRows("school_news"),
+        countRows("high_achievers")
+    ]);
+
+    if ($("countNews")) {
+        $("countNews").textContent = news;
+    }
+
+    if ($("countTeachers")) {
+        $("countTeachers").textContent = teachers;
+    }
+
+    if ($("countStudents")) {
+        $("countStudents").textContent = students;
+    }
+
+    if ($("countAchievers")) {
+        $("countAchievers").textContent = achievers;
+    }
+
+    await loadNews(true);
+}
+
+/* =========================================
+   NEWS MANAGEMENT
+========================================= */
+
+
+async function loadNews(overviewOnly = false) {
+
+    if (overviewOnly) {
+        const { data, error } = await supabaseClient
+            .from("school_news")
+            .select("id,title,content,category,created_at")
+            .order("created_at", { ascending: false })
+            .limit(6);
+
+        const tbody = $("recentNews");
+
+        if (!tbody) return;
+
+        if (error) {
+            console.error("Overview news error:", error);
+            tbody.innerHTML =
+                '<tr><td colspan="3">Could not load recent news.</td></tr>';
+            return;
+        }
+
+        if (!data || data.length === 0) {
+            tbody.innerHTML =
+                '<tr><td colspan="3">No news published yet.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = data.map((news) => `
+            <tr>
+                <td>${esc(news.title)}</td>
+                <td>${esc(news.category || "General")}</td>
+                <td>${dateText(news.created_at)}</td>
+            </tr>
+        `).join("");
+
+        return;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("school_news")
+        .select("id,title,category,created_at")
+        .order("created_at", { ascending: false })
+        .limit(100);
+
+    const tbody = $("newsRows");
+
+    if (!tbody) return;
+
+    if (error) {
+        console.error("News loading error:", error);
+        tbody.innerHTML =
+            '<tr><td colspan="4">Could not load news.</td></tr>';
+        notify("News could not be loaded.", "error");
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        tbody.innerHTML =
+            '<tr><td colspan="4">No news available.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = data.map((news) => `
+        <tr>
+            <td>${esc(news.title)}</td>
+            <td>${esc(news.category || "General")}</td>
+            <td>${dateText(news.created_at)}</td>
+            
+<td>
+    <button
+        type="button"
+        class="btn btn-primary"
+        onclick="editNews(
+            '${esc(news.id)}',
+            '${esc(news.title).replace(/'/g, '&#39;')}',
+            '${esc(news.category || "General").replace(/'/g, '&#39;')}',
+            '${esc(news.content || "").replace(/'/g, '&#39;')}'
+        )">
+        Edit
+    </button>
+
+    <button
+        type="button"
+        class="btn btn-danger"
+        onclick="deleteNews('${esc(news.id)}')">
+        Delete
+    </button>
+</td>
+
+        </tr>
+    `).join("");
+}
+
+async function deleteNews(newsId) {
+    const confirmed = confirm("Are you sure you want to delete this news?");
+
+    if (!confirmed) return;
+
+    const { error } = await supabaseClient
+        .from("school_news")
+        .delete()
+        .eq("id", newsId);
+
+    if (error) {
+        console.error("Delete news error:", error);
+        notify("News deletion failed.", "error");
+        return;
+    }
+
+    notify("News deleted successfully.");
+    await loadNews(false);
+    await loadOverview();
+}
+
+function editNews(newsId, title, category, content) {
+    $("newsId").value = newsId;
+    $("newsTitle").value = title;
+    $("newsCategory").value = category || "General";
+    $("newsContent").value = content || "";
+
+    $("newsFormHeading").textContent = "Edit School News";
+    $("newsSubmit").textContent = "Update News";
+    $("newsCancel").style.display = "inline-block";
+
+    showSection("news");
+
+    $("newsForm").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function resetNewsForm() {
+    $("newsForm").reset();
+    $("newsId").value = "";
+
+    $("newsFormHeading").textContent = "Add School News";
+    $("newsSubmit").textContent = "Publish News";
+    $("newsCancel").style.display = "none";
+}
+
+
+if ($("newsForm")) {
+    $("newsForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const newsId = $("newsId").value.trim();
+        const title = $("newsTitle").value.trim();
+        const content = $("newsContent").value.trim();
+        const category = $("newsCategory").value.trim() || "General";
+
+        if (!title || !content) {
+            notify("Please enter the news title and content.", "error");
+            return;
+        }
+
+        const submitButton = $("newsSubmit");
+
+        submitButton.disabled = true;
+        submitButton.textContent = newsId ? "Updating..." : "Publishing...";
+
+        let result;
+
+        if (newsId) {
+            result = await supabaseClient
+                .from("school_news")
+                .update({
+                    title,
+                    content,
+                    category
+                })
+                .eq("id", newsId);
+        } else {
+            result = await supabaseClient
+                .from("school_news")
+                .insert([{
+                    title,
+                    content,
+                    category
+                }]);
+        }
+
+        submitButton.disabled = false;
+        submitButton.textContent = newsId ? "Update News" : "Publish News";
+
+        if (result.error) {
+            console.error("Save news error:", result.error);
+            notify(
+                newsId ? "News update failed." : "News publishing failed.",
+                "error"
+            );
+            return;
+        }
+
+        resetNewsForm();
+
+        notify(
+            newsId ? "News updated successfully!" : "News published successfully!"
+        );
+
+        await loadNews(false);
+        await loadOverview();
+    });
+}
+
+if ($("newsSearch")) {
+    $("newsSearch").addEventListener("input", () => {
+        const searchTerm = $("newsSearch").value.toLowerCase();
+
+        document.querySelectorAll("#newsRows tr").forEach((row) => {
+            row.style.display = row.textContent
+                .toLowerCase()
+                .includes(searchTerm)
+                ? ""
+                : "none";
+        });
+    });
+}
+</script>
+</body>
+</html>

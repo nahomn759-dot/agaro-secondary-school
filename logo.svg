@@ -1,0 +1,11 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <circle cx="200" cy="200" r="190" fill="#082b55"/>
+  <circle cx="200" cy="200" r="174" fill="none" stroke="#e5b544" stroke-width="7"/>
+  <path d="M105 260 L200 290 L295 260 L295 145 L200 175 L105 145 Z" fill="#fff"/>
+  <path d="M200 175 V290" stroke="#e5b544" stroke-width="6"/>
+  <path d="M145 130 L200 75 L255 130 L235 130 L235 160 L165 160 L165 130 Z" fill="#e5b544"/>
+  <path d="M190 105 L200 85 L210 105 L200 125 Z" fill="#082b55"/>
+  <text x="200" y="325" text-anchor="middle" fill="#e5b544" font-size="24" font-weight="bold">AGARO</text>
+  <text x="200" y="350" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="bold">SECONDARY SCHOOL</text>
+</svg>
